@@ -1,79 +1,74 @@
-# 第四题：真实论文图对照与质量复评
+# Actual figure comparisons and limits — version 1.2.0
 
-日期：2026-12-11；审阅者：Agent。v1 已提交为 155573；本记录在该提交后形成。
-用户指出旧版质量不足，要求比较成品质量而非只找错误。原评估的质量达标结论已撤回，
-34 项机械检查作为可靠性证据保留。
+These are locally authored development examples and deterministic helper comparisons,
+not official challenge cases, independent Agent trials, a human reader study or measured
+Agent uplift. We inspected actual paper figures, captions, relevant text and original data.
 
-## 对照材料与公平范围
+## Scientific sources and scope
 
-实际阅读并打开了下列原图，不只阅读标题、摘要或工具功能说明：
+- Jaruszewicz-Błońska, Kosiuk, Prus & Lipniacki (2023), [PLOS ONE 18:e0286416](https://doi.org/10.1371/journal.pone.0286416),
+  Fig.1A/B, PDF p.4 and model equations p.5–7. Our 13-node/18-link drawing is a two-feedback
+  overview. The original reduced kinetic diagram includes basal production/loss and rate
+  constants that are outside the overview. It is more complete and compact; our drawing
+  must not replace a task asking for the complete kinetic model.
+- Kamat, Robbings et al. (2021), [eLife 10:e66716](https://doi.org/10.7554/eLife.66716),
+  Fig.8A–D, PDF p.19–20 and the actual Figure 8 source workbook. Four source panels contain
+  421, 7, 801 and 413 observations, totaling 1,642 points / 3,284 cell bindings. The scatter
+  panel retains observations without fitting the published curve. Condition sequences
+  are sourced, but precise switching times are not reconstructed. The original condition
+  bands are more informative about timing.
+- The preservation example edits this project's existing v1.1 SVG based on Bell & Molloy
+  (2020), [PLOS ONE 15:e0244103](https://doi.org/10.1371/journal.pone.0244103), Fig.1J–K.
+  It is not the authors' original editable source. Only its title changes.
 
-|作品与定位|原图价值|本次改绘范围与限制|
+Original paper crops are CC BY, with attribution on the comparison sheets. Derived
+vectors and source-reading notes are separate from the original figures. The source
+manifest records original URLs and hashes; the original papers retain authority.
+
+## Two rounds of improvement
+
+The first round added named-port mechanism connections, typed regulatory terminals,
+read-only workbook extraction with cell/formula/cache lineage, dense data paths and
+pixel-protected SVG edits. We then compared actual generated drafts to the papers.
+Two path overlaps falsely suggested junctions; inhibition caps were obscured by node
+borders; a compartment label crossed a route; dense point markers obscured variation;
+condition information was missing. The second round fixed these in reusable code or
+guidance, revised the layouts and inspected the real exports again. The mechanism was
+reduced from 180×180 to 180×148 mm without reducing node sizes or font sizes. One true
+line crossing remains and has a localized visible gap, explicitly meaning no junction.
+
+## Seven-dimensional visual review
+
+|Dimension|Observed final output|Remaining limit|
 |---|---|---|
-|[Bell & Molloy, PLOS ONE 2020](https://doi.org/10.1371/journal.pone.0244103)，PDF 第 3 页 Fig.1J–K|空间关系、液面差、显微镜与管路联系起来，直接解释重力灌流|选择重力灌流原理；不重现 Fig.1A–H 的制造步骤、精确尺寸或定量计算|
-|[Povlsen, Bentzen et al., eLife 2023](https://doi.org/10.7554/eLife.81810)，Fig.1A|样本身份通过混样、捕获到测序输出持续可追踪|选择身份保持与三类输出关联；A/B/C 是示意身份，不是论文样本数；不重现门控、数量、试剂分子结构或完整条码构型|
+|Scientific objects|Distinct protein/transcript/complex/process states and nuclear compartment; real chart values and units|Overview omits basal turnover; symbols are conventions, not a full SBGN implementation|
+|Narrative|TNF–IKK–nuclear NF-κB path and two feedback routes; actual experimental condition sequences|Chart timing bands and the published fit are not recreated|
+|Space and connections|Named endpoints, visible inhibitory caps, overlap removal, explicit no-junction crossing|Bend placement is still authored; automatic endpoints are not automatic correct layout|
+|Layout|180×148 mm mechanism, consistent 90×77 mm chart panels|The original kinetic figure remains more information-dense|
+|Typography|PDF text embedded, smallest final labels 7 pt, no text outside page|No physically calibrated display or printed proof; double-column artwork needs relayout at single-column width|
+|Color and legend|Meaning also carried by terminal shapes, dashes and marks; actual grayscale previews checked|No color-vision participant study|
+|Target-size readability|Actual 96 DPI previews plus enlarged views inspected; units, route termini and no-junction gap readable|Agent judgment, not blinded reader testing|
 
-原图与引用为 CC BY，已保留作者、论文、图号、DOI。原 PDF/图、观察摘要和 SHA256
-在 sources/、source-manifest.json 与各图 provenance.json 中。
+## Reproducible observations
 
-采用同一份选定事实分别制作 v1 模块版和 v2 原生矢量版，两版均为 180 mm 宽。
-v1 也调整了显式换行，使比较不是故意制造一个糟糕的基线。参考子图放大到同宽以便观察，
-不是原论文印刷尺寸。原图比简化图包含更多信息，因此这里只能做限定范围的定性对照。
-两版均由本 Agent 编制，不是独立基础 Agent 的随机/盲测实验，不报告质量总分或增益百分比。
+The same 421-point Figure 8A input and 180×112 mm canvas were passed to frozen v1/v2
+and v3 helpers; v1/v2 plotting code was identical. The v3 axis range choice is explicit,
+does not clip data, and all points remain. This is a deterministic helper comparison,
+not an independent baseline-Agent experiment. No quality score or gain percentage is invented.
 
-可查看：`bell-comparison.png`、`povlsen-comparison.png`、`paper-comparisons.pdf`。
-每张对照图依次是原论文图、v1 模块图、v2 改绘图。放大图见各 revised/ 子目录。
+The title-only edit preserved the original SVG bytes and 69 unchanged subtrees; the
+designated apparatus region changed by zero pixels. A separate ancestor-transform fault
+was accepted by v2 but rejected by v3 after 59,846 protected pixels changed. This is an
+observed reliability improvement. Seven cached workbook formulas were independently
+checked against their source cells; cached values are not claimed to have been recalculated.
+Missing cache, wrong headers, altered lineage and clipping ranges were rejected.
 
-## 七维实际比较
+The new 14 checks and existing 34 regression checks passed. Those counts are not visual
+quality scores. Mechanism, chart and edited SVG exports were reproduced in relocated
+directories with identical PNG pixels. Individual local helpers took roughly 1–5 seconds;
+this excludes Agent reading, scientific judgment and initial layout, and does not prove
+end-to-end performance under a platform time budget. Formal input cases were unavailable.
 
-|维度|v1 相对原论文的差距|v2 的实际修改与观察|剩余差距|
-|---|---|---|---|
-|科学对象|装置全部是文字框，看不出容器、接口、显微物镜、液面；生物对象也没有状态表达|装置有剖面、玻璃/PDMS/液体、管路和物镜；生物图有细胞、混样管、液滴、珠子和独立输出；均为原生对象|新图是示意，不是硬件工程图或试剂分子结构图。论文的制造细节与完整分子构型更丰富|
-|信息主线|步骤可以沿箭头读，但为何产生流动、混样后如何追溯身份主要靠读句子|液面差 Δh 与流体路径可见；A/B/C 与哈希图形在混样及单细胞阶段持续存在，三类输出由共同条码关联|未做真实读者的理解速度/正确率实验；不能声称更快或更易懂的量化提升|
-|布局|装置出现孤立的“stage + objective”框；路线是模块折行，物体之间关系弱|装置以实际上下关系组织；路线以四个同级阶段组织，状态图形处于同一阅读带，注释靠近对象|装置上方保留弧形管路空间；新图在同宽下更疏朗，但信息密度低于原论文，不是无条件优势|
-|字体|统一框内文字，长英文可能逐字换行，出现孤立末字母|分出标题、阶段、对象和注释层级；新增保词换行；终稿正文与注释最小 7 pt|7 pt 注释在 180 mm 稿上可辨，缩为 90 mm 会变成 3.5 pt，单栏必须重排|
-|配色|同色矩形几乎不承担科学含义|装置色彩区分材料；路线以颜色和字母双重标记身份；灰度下 A/B/C、Y 形哈希与方形 pMHC 仍可区分|原图能同时表达更多样本及不同抗原；本图没有完整复现这类高维编码|
-|图例|通用 material/sequence 图例贡献较小，关键对象仍靠文字|改为玻璃/PDMS/液体、哈希/pMHC 的功能性图例，条码关联用直接标签|图例只覆盖简化范围，未声称是完整 SBGN 或全部实验符号标准|
-|实际可读性|结构较简单但解释负担在文字；生成和导出成功不等于交流质量好|实际打开 180 mm / 96 DPI 的 PDF 渲染、300 DPI 原图与灰度图；字形、对象边界、主流程和身份可辨|屏幕物理尺寸未经校准；没有纸张打样、真实色觉障碍受试者或跨领域读者验证|
-
-## 从读者问题检查图面表达
-
-这不是读者实验，是 Agent 逐项核对可见线索。
-
-- 装置为何能灌流：两处液面和 Δh 标注可见，流体箭头由高处装置指向低处储液容器。
-- 液体经过哪里：入口、薄层通道、PDMS 接口、出口软管和接收容器连成路径。
-- 如何成像、调流：物镜在样品下方，接收容器的升降台可见；文字注明阻力也影响流量。
-- 混样后如何区分来源：混样前 A/B/C 的标记在混合管内仍可读；捕获单位中的 A 保持对应。
-- 哪些输出归于同一细胞：共同细胞条码通过连接括号关联样本来源、pMHC 特异性和 TCR 序列。
-
-## 实际发现并修正的问题
-
-1. 第一稿装置管路横穿容器侧壁，容易暗示不存在的穿壁接口；改为从开口进入液体。
-2. 设备与平台留隙导致悬浮感；重新对齐承托位置，保留物镜下方空间。
-3. 液面辅助线压到 Flow-cell 标签；移开标签并将 Δh 移到右侧，清理视觉冲突。
-4. 第一稿混样后的身份只有颜色；加入 A/B/C，并保留哈希及 pMHC 图形，灰度复查。
-5. v1 比较中发现英文 cells 被断成 cell / s；基线使用显式换行，v2 模块脚本改为优先保词。
-6. 材料图例可能让人将灰色支架也理解为玻璃；将支架改为中性空心结构，并限定图例为 Flow-cell 材料。
-
-## 实现与验证证据
-
-v2 在独立目录 submission-9034312d-v2 中；不覆盖首个提交的源码或包。
-增加 scene.py / scene_api.py、实际可运行的合成例、插图与七维质量审阅说明。
-audit.py 不再接受只有事实/导出通过的“完成”：还要求有具体质量观察；该检查只能检查
-记录完整性，不能自动证明审美质量或审阅者诚实。
-
-`quality-checks.json` 记录新路径的 14 项机械检查。包括实际 PDF 尺寸/字号/字体、SVG
-对象可编辑、没有整图栅格嵌入、来源/遗漏/对象错误拒绝、搬移后重建像素一致和质量记录门禁。
-这些数值不是质量分数；质量判断来自上面的实际成品比较。
-原有来源、端口、流向、局部修改、表格映射及搬移复现的 34 项回归检查也在 v2 独立目录通过，
-记录在 v2-regression/evaluation-results.json；没有覆盖或冒充原 v1 的评估记录。
-
-## 当前结论
-
-旧版“文件和关系没错即适合提交”的判断不成立。v2 在选定的两类内容中已修复主要表达
-缺陷，能够用图形呈现物理驱动关系和身份传递；原论文在完整实验内容和专业细节上仍更强。
-本地改绘证明新增能力可用，不证明正式案例的 Agent 会自动达到相同质量。
-
-正式案例与原材料仍未从题目资源下载到，不能声称完成了正式案例质量对标。是否进行
-下一次正式提交还应结合首个提交反馈、最终文本包审查和最新次数核对；不把本地示例当作
-正式答案，不在发现关键问题未解决时消耗剩余次数。
+Run the public reproduction command from the repository README to regenerate all six
+examples with real SVG/PDF/PNG files, source copies and mappings. Read each original paper
+and inspect the comparison images before interpreting these scoped results.

@@ -96,6 +96,9 @@ def inspect(spec, base):
         arrow = o.get("arrow")
         if arrow and (tag not in {"path", "line", "polyline"} or arrow not in {"end", "both", "start"}):
             errors.append(f"{oid}: unsupported arrow")
+        terminal = o.get('terminal')
+        if terminal and (tag not in {'path','line','polyline'} or terminal not in {'inhibition','stimulation'} or arrow):
+            errors.append(f"{oid}: terminal needs a path and one unambiguous scientific ending")
         if o.get("relation"):
             rel = o["relation"]
             if rel.get("claim") not in cf or rel.get("source") == rel.get("target"):
@@ -169,6 +172,15 @@ def write(spec, target):
                 attrs["marker-end"] = arrow(color)
             if o["arrow"] in {"start", "both"}:
                 attrs["marker-start"] = arrow(color, True)
+        if o.get('terminal'):
+            color=attrs.get('stroke','#233340');kind=o['terminal'];key=(color,kind)
+            if key not in markers:
+                mid='scene-semantic-'+str(len(markers));markers[key]=mid
+                m=node(defs,'marker',{'id':mid,'viewBox':'0 0 4 4','refX':'4','refY':'2',
+                    'markerWidth':'2.5','markerHeight':'2.5','markerUnits':'userSpaceOnUse','orient':'auto','overflow':'visible'})
+                node(m,'path',{'d':'M4,0 V4' if kind=='inhibition' else 'M0,0 L4,2 L0,4 Z',
+                    'stroke':color,'stroke-width':'.65','fill':'none' if kind=='inhibition' else '#FFFFFF'})
+            attrs['marker-end']=f'url(#{markers[key]})'
         if o["tag"] == "text":
             # viewBox units are mm: convert physical point size to mm.
             attrs["font-size"] = o.get("font_pt", c.get("font_pt", 8)) * 25.4 / 72

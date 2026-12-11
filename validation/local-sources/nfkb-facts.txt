@@ -1,0 +1,8 @@
+The reduced model retains neutral and active IKK, nuclear NF-kappaB, A20, free cytoplasmic IkappaBalpha, and IkappaBalpha transcript as six dynamical variables.
+The additional cytoplasmic NF-kappaB-star pool represents NF-kappaB bound to IkappaBalpha; total NF-kappaB is conserved.
+TNF promotes neutral-to-active IKK conversion and participates in active IKK removal; A20 promotes active IKK inactivation.
+Active IKK targets bound IkappaBalpha for degradation, allowing nuclear NF-kappaB appearance; free IkappaBalpha inhibits this appearance.
+Nuclear NF-kappaB promotes IkappaBalpha transcript synthesis; the transcript supports IkappaBalpha translation.
+Free IkappaBalpha binds nuclear NF-kappaB, returning it to the cytoplasmic bound pool.
+Nuclear NF-kappaB promotes A20 synthesis; the reduced model omits explicit A20 mRNA.
+Active IKK promotes free IkappaBalpha degradation. The drawing omits basal synthesis/loss terms and rate constants; it is a feedback overview, not the complete kinetic model.

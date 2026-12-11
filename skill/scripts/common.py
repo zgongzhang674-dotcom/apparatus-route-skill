@@ -424,9 +424,22 @@ def export_svg(svg_path, out_dir, dpi=300, formats=("pdf", "png")):
                 extracted = "\n".join(page.get_text() for page in doc)
                 sizes = [[round(p.rect.width * 25.4 / 72, 4),
                           round(p.rect.height * 25.4 / 72, 4)] for p in doc]
+                layouts=[]
                 for index, page in enumerate(doc):
                     page.get_pixmap(matrix=module.Matrix(2, 2)).save(
                         out_dir / f"{svg_path.stem}-pdf-preview-{index + 1}.png")
+                    spans=[s for b in page.get_text('dict')['blocks'] if 'lines' in b for l in b['lines'] for s in l['spans'] if s['text'].strip()]
+                    layouts.append({'page':index+1,'minimum_font_pt':min((s['size'] for s in spans),default=None),
+                        'outside_page':[s['text'] for s in spans if not page.rect.contains(module.Rect(s['bbox']))],
+                        'replacement_characters':[s['text'] for s in spans if '\ufffd' in s['text']],
+                        'scope':'Extracted PDF text bounds only; does not detect all overlaps or missing glyphs. Actual visual review required.'})
+                    preview=out_dir/f'{svg_path.stem}-target-preview-{index+1}.png'
+                    page.get_pixmap(dpi=96).save(preview)
+                    try:
+                        from PIL import Image,ImageOps
+                        with Image.open(preview) as im:ImageOps.grayscale(im).save(out_dir/f'{svg_path.stem}-grayscale-{index+1}.png')
+                    except ImportError:pass
+                result['checks']['text_layout']=layouts
             (out_dir / f"{svg_path.stem}-pdf-text.txt").write_text(extracted, encoding="utf-8")
             result["checks"]["pdf"] = {"readable": True, "pages": len(sizes),
                                       "page_sizes_mm": sizes, "text_extractable": bool(extracted.strip()),

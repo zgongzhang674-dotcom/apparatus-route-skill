@@ -1,7 +1,7 @@
 # Apparatus Route
 
 Agent Skill for source-grounded experimental apparatus and research workflows.
-Version 1.1.0 · Challenge `challenge-9034312d` · Python 3.10+.
+Version 1.2.0 · Challenge `challenge-9034312d` · Python 3.10+.
 
 Start with [SKILL.md](SKILL.md). It guides the Agent to read actual materials,
 check source facts, build/edit real vectors and inspect rendered outputs.
@@ -12,6 +12,14 @@ curved tubing and object identities across workflow stages. It requires comparis
 with actual scientific graphics across seven communication-quality dimensions;
 mechanical checks alone do not establish visual quality. See
 [illustration](references/illustration.md) and [quality review](references/quality.md).
+
+Version 1.2 adds [anchored mechanisms](references/mechanisms.md), visible inhibitory
+terminals, shared semantic legends and explicit crossing diagnostics. Read-only
+XLSX extraction preserves cells, formulas and cached values through editable
+scatter/line/bar plots. Protected-region render comparisons catch visual changes
+caused by ancestor transforms even when descendant XML remains unchanged.
+Actual-size and grayscale previews accompany PDF text bounds. These capabilities
+remain source-driven; neither examples nor reference papers are formal answers.
 
 The distinctive contract keeps source claims, named ports, typed streams,
 step dependencies, geometry and actual exports separately checkable.

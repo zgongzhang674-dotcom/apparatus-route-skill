@@ -1,0 +1,45 @@
+{
+  "case_id": "local-kamat-Fig8D",
+  "kind": "line",
+  "source": {
+    "path": "data/D/data.csv",
+    "sha256": "49c3f3e8481b30bb647ac8524ea5b0b1daa67b20547eed14865549a7c4de200c",
+    "version": "exact selected workbook cells",
+    "upstream_mapping": "data/D/cell-mapping.json",
+    "upstream_source": "sources/kamat-fig8-data.xlsx"
+  },
+  "x_column": "x",
+  "series": [
+    {
+      "column": "y",
+      "label": "Observed data",
+      "unit": "mmHg",
+      "color": "#233340",
+      "marker": "none",
+      "marker_radius_mm": 0.75
+    }
+  ],
+  "title": "D  Low O₂",
+  "x_label": "Time (min)",
+  "y_label": "Oxygen tension (mmHg)",
+  "width_mm": 90,
+  "height_mm": 77,
+  "dpi": 300,
+  "legend": false,
+  "y_limits": [
+    5,
+    25
+  ],
+  "axis_range_reason": "Preserve the scientific variation visible in the source; all supplied points are retained. Scatter panel contains measured points only, without re-fitting the published curve.",
+  "condition_notes": [
+    "Setpoints (mmHg): 21 → 7 → 21 → 19.1 → 21",
+    "All supplied measurements retained."
+  ],
+  "x_ticks": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ]
+}

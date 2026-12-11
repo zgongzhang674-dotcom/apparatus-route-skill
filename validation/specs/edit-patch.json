@@ -1,0 +1,46 @@
+{
+  "case_id": "local-source-preserving-edit",
+  "expected_sha256": "acdae1770303a42fe1a5160f11c94fd9462a0394b0f00270431ed59520407ad4",
+  "sources": [
+    {
+      "id": "order",
+      "path": "sources/edit-order.txt",
+      "sha256": "2be9be724d33654d0d36fb765f5074d3488ac85150de49edacf0ac209c9c3036",
+      "version": "explicit local format-change workorder"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e",
+      "source": "order",
+      "locator": {
+        "kind": "lines",
+        "start": 1
+      },
+      "excerpt": "Change only the title from Gravity-driven perfusion to Gravity-driven perfusion setup."
+    }
+  ],
+  "operations": [
+    {
+      "op": "set_text",
+      "target": "title",
+      "expected": "Gravity-driven perfusion",
+      "text": "Gravity-driven perfusion setup",
+      "reason": "Requested title wording only",
+      "evidence": [
+        "e"
+      ]
+    }
+  ],
+  "protected_regions": [
+    {
+      "id": "apparatus-and-legend",
+      "normalized_box": [
+        0,
+        0.18,
+        1,
+        0.82
+      ]
+    }
+  ]
+}

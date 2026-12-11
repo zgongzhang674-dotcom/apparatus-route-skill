@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "sources/kamat-fig8-data.xlsx",
+    "sha256": "b0b72fa32e5428918f043a9cb3a700dd3aec2535bc40be1b6064541346691ea3",
+    "version": "published Figure 8 source data v3"
+  },
+  "sheet": "Fig. 8D",
+  "first_row": 2,
+  "last_row": 414,
+  "selection_reason": "Actual source values for Kamat et al. 2021 Figure 8D; all provided data rows in the selected columns.",
+  "columns": [
+    {
+      "column": "D",
+      "name": "x",
+      "type": "number",
+      "header_cell": "D1",
+      "expected_header": "Time",
+      "unit": "min",
+      "meaning_source": "Fig. 8D D1; Fig.8D axis and caption"
+    },
+    {
+      "column": "E",
+      "name": "y",
+      "type": "number",
+      "header_cell": "E1",
+      "expected_header": "O2, mm Hg",
+      "unit": "mmHg",
+      "meaning_source": "Fig. 8D E1; Fig.8D axis and caption"
+    }
+  ]
+}

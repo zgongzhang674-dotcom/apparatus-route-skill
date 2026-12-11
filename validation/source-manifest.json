@@ -1,0 +1,26 @@
+[
+  {
+    "file": "nfkb2023.pdf",
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0286416&type=printable",
+    "bytes": 4297220,
+    "sha256": "90e5a64d0bc51de1bb88857675b697976c367470529cd8421a714d70555291aa",
+    "license": "CC BY; see paper copyright",
+    "purpose": "local scientific-figure comparison"
+  },
+  {
+    "file": "kamat2021.pdf",
+    "url": "https://cdn.elifesciences.org/articles/66716/elife-66716-v3.pdf",
+    "bytes": 2890140,
+    "sha256": "8f599990c48b3abe4d5f1bd50a17ea611a62abf4b499d5cff2a64e93296f9d29",
+    "license": "CC BY; see paper copyright",
+    "purpose": "local scientific-figure comparison"
+  },
+  {
+    "file": "kamat-fig8-data.xlsx",
+    "url": "https://cdn.elifesciences.org/articles/66716/elife-66716-fig8-data1-v3.xlsx",
+    "bytes": 90166,
+    "sha256": "b0b72fa32e5428918f043a9cb3a700dd3aec2535bc40be1b6064541346691ea3",
+    "license": "CC BY; see paper copyright",
+    "purpose": "local scientific-figure comparison"
+  }
+]

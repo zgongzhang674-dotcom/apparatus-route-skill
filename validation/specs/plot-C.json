@@ -1,0 +1,45 @@
+{
+  "case_id": "local-kamat-Fig8C",
+  "kind": "line",
+  "source": {
+    "path": "data/C/data.csv",
+    "sha256": "473cb7607f5f4537f5523887837ad73f7932942b86fcf784917119fc5d2734a0",
+    "version": "exact selected workbook cells",
+    "upstream_mapping": "data/C/cell-mapping.json",
+    "upstream_source": "sources/kamat-fig8-data.xlsx"
+  },
+  "x_column": "x",
+  "series": [
+    {
+      "column": "y",
+      "label": "Observed data",
+      "unit": "mmHg",
+      "color": "#233340",
+      "marker": "none",
+      "marker_radius_mm": 0.75
+    }
+  ],
+  "title": "C  Normal O₂",
+  "x_label": "Time (min)",
+  "y_label": "Oxygen tension (mmHg)",
+  "width_mm": 90,
+  "height_mm": 77,
+  "dpi": 300,
+  "legend": false,
+  "y_limits": [
+    100,
+    150
+  ],
+  "axis_range_reason": "Preserve the scientific variation visible in the source; all supplied points are retained. Scatter panel contains measured points only, without re-fitting the published curve.",
+  "condition_notes": [
+    "Setpoints (mmHg): 142 → 106 → 142 → 139",
+    "→ 142 → 134 → 142; source Fig. 8C."
+  ],
+  "x_ticks": [
+    0,
+    100,
+    200,
+    300,
+    400
+  ]
+}

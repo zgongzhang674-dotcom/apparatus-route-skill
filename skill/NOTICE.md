@@ -1,6 +1,6 @@
 # Attribution
 
-Apparatus Route 1.1.0 is an independently authored integration for challenge-9034312d.
+Apparatus Route 1.2.0 is an independently authored integration for challenge-9034312d.
 Core source evidence, SVG edit/export and geometry adapters were adapted from the
 local Source Diagram project (MIT, copyright 2026 Source Diagram contributors).
 The snapshot hashes are retained in the project work records. This package adds

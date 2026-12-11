@@ -1,44 +1,47 @@
-# Apparatus Route 1.1.0
+# Apparatus Route 1.2.0
 
-[Agent Skill](skill/SKILL.md) · [Illustration API](skill/references/illustration.md) · [Quality protocol](skill/references/quality.md)
+[Agent Skill](skill/SKILL.md) · [Mechanism interface](skill/references/mechanisms.md) · [Source-data interface](skill/references/charts.md) · [Actual quality review](review/QUALITY_REVIEW.md)
 
-This branch preserves the quality revision separately from the submitted v1.0.0
-on `main`. No competition submission is created by publishing this branch.
+A runnable, source-grounded Skill for editable apparatus, workflows, mechanism networks,
+source-data charts and preservation of existing drawings. This version adds typed named-port
+connections, workbook-to-plot cell lineage and protected-region pixel checks. No model API or GPU is required.
+The historical `main` and `v1.1-quality` branches are preserved.
 
-The skill builds or revises source-grounded, editable scientific apparatus and
-workflow diagrams. Version 1.1 adds physical vector composition, identity tracking
-across workflow stages, word-aware label wrapping, and separate communication-quality
-review. Renderers require no model API or GPU.
+## Actual works, not only feature checks
 
-## Actual graphic comparisons
+![Published mechanism, initial draft and revised overview](review/nfkb-comparison.png)
 
-The comparisons show a published paper figure, a v1 module rendering and a new
-vector rendering of selected high-level facts. They are qualitative, locally authored
-examples, not independent Agent trials or official challenge results. Original papers
-retain more experimental detail. Cleaner graphics alone do not prove superiority.
+![Same actual data, frozen earlier helper and revised helper](review/chart-helper-comparison.png)
 
-![Apparatus comparison](review/bell-comparison.png)
+![Four original source-data panels and redraws](review/data-comparison.png)
 
-![Workflow comparison](review/povlsen-comparison.png)
+![Existing project SVG and title-only edit](review/edit-comparison.png)
 
-[Detailed review](review/QUALITY_REVIEW.md) · [Comparison PDF](review/paper-comparisons.pdf)
+[Comparison PDF](review/comparisons.pdf) · [Editable examples](preview/) · [Scope, sources and remaining gaps](review/QUALITY_REVIEW.md)
 
-References: Bell & Molloy (2020), PLOS ONE, Fig.1J–K,
-[doi:10.1371/journal.pone.0244103](https://doi.org/10.1371/journal.pone.0244103);
-Povlsen, Bentzen et al. (2023), eLife 12:e81810, Fig.1A,
-[doi:10.7554/eLife.81810](https://doi.org/10.7554/eLife.81810).
-The original reference crops are CC BY and credited on the comparison sheets.
-New drawings are simplified original vectors, not complete reproductions or real measurements.
+These are scoped qualitative examples and deterministic helper comparisons, not official
+case results or independently measured Agent gain. The paper's kinetic figure is more complete;
+its chart timing bands and fitted calibration curve are not reproduced. Original CC BY works
+are credited on each comparison and in the review. Do not mistake cleaner layout for complete scientific coverage.
 
-## Local evidence and limits
+## Run
 
-The existing 34 mechanical/regression checks pass, and 14 new checks cover scene
-exports, source/claim errors, physical text sizes, portability, the runnable example
-and the quality-review record. These counts are not visual-quality scores.
-Actual colored and grayscale 180 mm renders were inspected. A 90 mm single-column
-version requires relayout. No independent reader study or official-case gain is claimed.
+Use Python 3.10+ with Cairo, Poppler and DejaVu/Noto fonts as described in
+[runtime dependencies](skill/references/runtime.md). Install the optional rendering/data dependencies:
 
-Run `python -B skill/examples/scene_demo.py --out /tmp/scene-demo` for the minimal
-synthetic illustration example, or follow the module example in skill/README.md.
-The skill directory contains only the runtime text resources, with no paper figures,
-prepared official answers, private sources, conversation traces or credentials.
+```bash
+python -m pip install -r skill/requirements.txt
+python -B skill/examples/network_demo.py --out /tmp/network-demo
+python -B validation/reproduce_examples.py --out /tmp/apparatus-route-examples
+```
+
+The second command is a small explicitly synthetic API example. The third downloads three
+published source files (about 7.3 MB), verifies their recorded hashes, then regenerates the
+paper-based mechanism overview, four actual-data charts and local title edit. You may use
+`--sources-dir PATH` to provide those exact source files offline. It writes only under `--out`.
+Author-specified layouts and source readings are provided transparently under `validation/`;
+this command is not an automatic paper-understanding benchmark.
+
+Only `skill/` is the installable runtime package. Public comparison figures, development
+specifications and paper reading notes are deliberately outside it. No private session,
+credentials, hidden cases or prepared official answers are included.

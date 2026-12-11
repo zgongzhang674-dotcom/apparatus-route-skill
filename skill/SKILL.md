@@ -35,7 +35,7 @@ python -B "$S/scripts/inspect_source.py" /input --out /app/work/inventory
 上下标、单位、负号及箭头。可用 `inspect_source.py FILE --out DIR --pages 2,4`。
 不读取与任务无关的全部论文，也不假装已读未取得的文件。
 
-先在 `/app/work/source-facts.json` 记录短的事实清单：
+先记录短的事实清单，可直接用所选绘图 JSON 的 claims 保存，避免重复抄写：
 
 - 实体：原名、唯一 ID、数量、所在阶段/区室、来源文件及页/行/表格位置。
 - 关系：`subject → predicate → object`、接口名称、材料或信号、方向、前提与证据。
@@ -61,6 +61,15 @@ python -B "$S/scripts/inspect_source.py" /input --out /app/work/inventory
 ## 按实际交付选择路径
 
 ### A. 新建设备或技术路线图
+
+**生物机制、状态转换和调控反馈**先读 [机制网络](references/mechanisms.md)。
+`network.py` 用紧凑的 nodes/links、命名接口和来源，生成分层图元；节点移动时端点联动，
+激活、抑制、转运使用不同端帽/线型与共享图例。检查端口、区室、穿过实体、交叉与重叠。
+这是表达已核实事实的工具，不是通路知识库。不要用简化概览替代指定的完整机制。
+
+```bash
+python -B "$S/scripts/network.py" --spec /app/work/network.json --out /app/output/mechanism
+```
 
 **物理结构或样品状态需要图形解释时**，读 [科学插图](references/illustration.md)，
 用 `scene_api.py` 的短 Python 调用构造来源化图元，保存 scene JSON；它支持可编辑的
@@ -98,6 +107,8 @@ python -B "$S/scripts/edit_svg.py" --source /input/original.svg --patch /app/wor
 ```
 
 SVG 补丁核对预期哈希、对象和旧值，保留未授权修改的子树及文字跨度，并输出前后预览。
+对必须保持原样的区域可设 protected_regions，比较真实导出像素，捕获父级 transform/CSS
+改变了未改子树外观的问题；检查像素保护报告，仍须查看全图。
 对于原生 Office 先按实际可用工具编辑原格式并保留原件，再导出 PDF/PNG；脚本不支持
 该格式不等于无须做原生编辑。只有栅格输入时如实说明底图不可逐对象编辑，新增层可编辑，
 不要把嵌入整张截图的 SVG 宣称为全矢量。涉及数据更新时同步数据、标记、轴、单位和图例。
@@ -105,7 +116,10 @@ SVG 补丁核对预期哈希、对象和旧值，保留未授权修改的子树�
 ### C. 配套的实际源数据图表
 
 读 [源数据图表](references/charts.md)。读取真实行列，不从示意截图或标签编数字。
-简单柱图/折线可用 `plot_csv.py`；更复杂的原图沿原绘图脚本修改并保留源码。
+XLSX 用 `inspect_source.py` 查实际工作表，再由 `extract_table.py` 选明确单元格，保留原件、
+公式/缓存值和单元格映射。文件名不等于表内容；公式缓存不等于已重新计算。
+柱图/折线/散点可用 `plot_csv.py`；支持单元格来源链、密集曲线、冗余线型/点型和有依据的轴范围。
+更复杂的原图沿原绘图脚本修改并保留源码。
 不做本题范围外的统计推断、拟合或显著性生成。
 
 ## 事实、表达质量和导出分别验收
@@ -123,6 +137,7 @@ SVG 补丁核对预期哈希、对象和旧值，保留未授权修改的子树�
 4. 查看 `validation.json`、`export-checks.json`。修复错误并重跑；有新问题才继续迭代。
    不修改检查器来掩盖错误。几何警告可结合图面逐项解释，仍需保留报告。
    检查 PDF 实际物理尺寸、PNG 像素与 DPI、字体嵌入和颜色；RGB 不等于 CMYK/ICC 合规。
+   导出同时保存目标尺寸与灰度预览；text_layout 报告 PDF 最小字号和超页文字，不能替代看图。
    字体缺失时先换已确认覆盖字符的字体；保留可编辑文字，必要的轮廓版另存。
 
 在 `/app/output/review.json` 只记实际观察结果，不写思维过程，也不虚构人工确认：

@@ -1,0 +1,3 @@
+Synthetic interface example, not a biological pathway or an official answer.
+Input A is converted to product B through process P; regulator R inhibits P.
+The three labeled entities and the process are illustrative; sizes carry no measurements.

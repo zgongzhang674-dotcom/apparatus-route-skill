@@ -1,9 +1,10 @@
 # 运行与导出
 
-版本 1.0.0；Python 3.10+。生成/定位/接口检查/修改核心使用标准库；无需服务账户、模型权重或网络。
+版本 1.2.0；Python 3.10+。生成/定位/接口检查/修改核心使用标准库；无需服务账户、模型权重或网络。
 优先环境现有工具。读取实际 environment/resources.yaml，而非假定本地版本就是评测版本。
 
 建议可选依赖：CairoSVG>=2.7,<3、Pillow>=10、PyMuPDF>=1.24、jsonschema>=4、PyYAML>=6。
+XLSX 只读提取另需 openpyxl>=3.1,<4；CSV 路径不依赖它。真实像素保护需 Pillow。
 若环境缺少且允许安装：`python -m pip install -r "$S/requirements.txt"`。
 Linux CairoSVG 还需要 libcairo2，PDF/字体检查建议 Poppler 和 fontconfig，中文需 Noto CJK。
 运行期不要耗时装重型模型或整个桌面软件栈；已有 Inkscape/librsvg 可作为替代后端。

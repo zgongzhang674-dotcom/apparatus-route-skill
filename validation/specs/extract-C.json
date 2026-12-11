@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "sources/kamat-fig8-data.xlsx",
+    "sha256": "b0b72fa32e5428918f043a9cb3a700dd3aec2535bc40be1b6064541346691ea3",
+    "version": "published Figure 8 source data v3"
+  },
+  "sheet": "Fig 8C",
+  "first_row": 8,
+  "last_row": 808,
+  "selection_reason": "Actual source values for Kamat et al. 2021 Figure 8C; all provided data rows in the selected columns.",
+  "columns": [
+    {
+      "column": "C",
+      "name": "x",
+      "type": "number",
+      "header_cell": "C7",
+      "expected_header": "Slave",
+      "unit": "min",
+      "meaning_source": "Fig 8C C7; Fig.8C axis and caption"
+    },
+    {
+      "column": "D",
+      "name": "y",
+      "type": "number",
+      "header_cell": "D7",
+      "expected_header": "mmHg",
+      "unit": "mmHg",
+      "meaning_source": "Fig 8C D7; Fig.8C axis and caption"
+    }
+  ]
+}

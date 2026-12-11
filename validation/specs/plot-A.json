@@ -1,0 +1,44 @@
+{
+  "case_id": "local-kamat-Fig8A",
+  "kind": "line",
+  "source": {
+    "path": "data/A/data.csv",
+    "sha256": "a588c2afcbecbb93e47e76698db98a81d242f9a3053bf209398141626637ef2c",
+    "version": "exact selected workbook cells",
+    "upstream_mapping": "data/A/cell-mapping.json",
+    "upstream_source": "sources/kamat-fig8-data.xlsx"
+  },
+  "x_column": "x",
+  "series": [
+    {
+      "column": "y",
+      "label": "Observed data",
+      "unit": "μs",
+      "color": "#233340",
+      "marker": "none",
+      "marker_radius_mm": 0.75
+    }
+  ],
+  "title": "A  Oxygen steps",
+  "x_label": "Time (min)",
+  "y_label": "Lifetime (μs)",
+  "width_mm": 90,
+  "height_mm": 77,
+  "dpi": 300,
+  "legend": false,
+  "y_limits": [
+    25,
+    70
+  ],
+  "axis_range_reason": "Preserve the scientific variation visible in the source; all supplied points are retained. Scatter panel contains measured points only, without re-fitting the published curve.",
+  "condition_notes": [
+    "O₂ sequence: 21 → 15 → 10 → 5 → 3 → 1 → 0%",
+    "At 20–30 min intervals (source caption)."
+  ],
+  "x_ticks": [
+    0,
+    50,
+    100,
+    150
+  ]
+}

@@ -41,3 +41,11 @@ Heater H --energy-------> Reactor R
 calls and source-linked groups. It is a synthetic authoring example, not a paper
 quality reference. Open the rendered PNG/PDF and complete the quality review.
 
+## Anchored mechanism example
+
+`python -B examples/network_demo.py --out /app/work/network-demo` uses fictitious
+A, B, P, R: three entities and one process, with two conversion edges and one
+inhibitory connection. Check the inhibitory end bar stays visible, then change R's
+box position and rebuild. Routes follow the chosen ports; large moves still need
+new waypoints and visual review. This is an interface example, not biology evidence.
+

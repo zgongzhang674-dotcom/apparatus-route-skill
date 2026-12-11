@@ -1,0 +1,1044 @@
+{
+  "case_id": "local-nfkb-feedback",
+  "title": "Source-bound NF-kappaB feedback overview",
+  "canvas": {
+    "width_mm": 180,
+    "height_mm": 148,
+    "dpi": 300,
+    "font_family": "DejaVu Sans",
+    "font_pt": 8,
+    "min_font_pt": 7
+  },
+  "sources": [
+    {
+      "id": "paper",
+      "path": "sources/nfkb2023.pdf",
+      "sha256": "90e5a64d0bc51de1bb88857675b697976c367470529cd8421a714d70555291aa",
+      "version": "2023 published article"
+    },
+    {
+      "id": "facts",
+      "path": "sources/nfkb-facts.txt",
+      "sha256": "89b19d26f9377ac172e074ab1ff3b98b69a5c5350d5bfd51a1d6a9140d23881d",
+      "version": "derived reading notes; original figure and equations retain authority"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 1
+      },
+      "excerpt": "The reduced model retains neutral and active IKK, nuclear NF-kappaB, A20, free cytoplasmic IkappaBalpha, and IkappaBalpha transcript as six dynamical variables."
+    },
+    {
+      "id": "e2",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 2
+      },
+      "excerpt": "The additional cytoplasmic NF-kappaB-star pool represents NF-kappaB bound to IkappaBalpha; total NF-kappaB is conserved."
+    },
+    {
+      "id": "e3",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 3
+      },
+      "excerpt": "TNF promotes neutral-to-active IKK conversion and participates in active IKK removal; A20 promotes active IKK inactivation."
+    },
+    {
+      "id": "e4",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 4
+      },
+      "excerpt": "Active IKK targets bound IkappaBalpha for degradation, allowing nuclear NF-kappaB appearance; free IkappaBalpha inhibits this appearance."
+    },
+    {
+      "id": "e5",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 5
+      },
+      "excerpt": "Nuclear NF-kappaB promotes IkappaBalpha transcript synthesis; the transcript supports IkappaBalpha translation."
+    },
+    {
+      "id": "e6",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 6
+      },
+      "excerpt": "Free IkappaBalpha binds nuclear NF-kappaB, returning it to the cytoplasmic bound pool."
+    },
+    {
+      "id": "e7",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 7
+      },
+      "excerpt": "Nuclear NF-kappaB promotes A20 synthesis; the reduced model omits explicit A20 mRNA."
+    },
+    {
+      "id": "e8",
+      "source": "facts",
+      "locator": {
+        "kind": "lines",
+        "start": 8
+      },
+      "excerpt": "Active IKK promotes free IkappaBalpha degradation. The drawing omits basal synthesis/loss terms and rate constants; it is a feedback overview, not the complete kinetic model."
+    },
+    {
+      "id": "original",
+      "source": "paper",
+      "locator": {
+        "kind": "visual",
+        "region": "Fig.1B, PDF page 4; reduced-model definitions/equations on pages 5-7"
+      },
+      "observation": "Seven displayed pools, including six dynamical variables and the conserved bound NF-kappaB pool; two inhibitor feedback loops."
+    }
+  ],
+  "claims": [
+    {
+      "id": "f1",
+      "statement": "The reduced model retains neutral and active IKK, nuclear NF-kappaB, A20, free cytoplasmic IkappaBalpha, and IkappaBalpha transcript as six dynamical variables.",
+      "evidence": [
+        "e1",
+        "original"
+      ]
+    },
+    {
+      "id": "f2",
+      "statement": "The additional cytoplasmic NF-kappaB-star pool represents NF-kappaB bound to IkappaBalpha; total NF-kappaB is conserved.",
+      "evidence": [
+        "e2",
+        "original"
+      ]
+    },
+    {
+      "id": "f3",
+      "statement": "TNF promotes neutral-to-active IKK conversion and participates in active IKK removal; A20 promotes active IKK inactivation.",
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "f4",
+      "statement": "Active IKK targets bound IkappaBalpha for degradation, allowing nuclear NF-kappaB appearance; free IkappaBalpha inhibits this appearance.",
+      "evidence": [
+        "e4",
+        "original"
+      ]
+    },
+    {
+      "id": "f5",
+      "statement": "Nuclear NF-kappaB promotes IkappaBalpha transcript synthesis; the transcript supports IkappaBalpha translation.",
+      "evidence": [
+        "e5",
+        "original"
+      ]
+    },
+    {
+      "id": "f6",
+      "statement": "Free IkappaBalpha binds nuclear NF-kappaB, returning it to the cytoplasmic bound pool.",
+      "evidence": [
+        "e6",
+        "original"
+      ]
+    },
+    {
+      "id": "f7",
+      "statement": "Nuclear NF-kappaB promotes A20 synthesis; the reduced model omits explicit A20 mRNA.",
+      "evidence": [
+        "e7",
+        "original"
+      ]
+    },
+    {
+      "id": "f8",
+      "statement": "Active IKK promotes free IkappaBalpha degradation. The drawing omits basal synthesis/loss terms and rate constants; it is a feedback overview, not the complete kinetic model.",
+      "evidence": [
+        "e8",
+        "original"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tnf",
+      "label": "TNF",
+      "box": [
+        76,
+        21.5,
+        26,
+        9
+      ],
+      "kind": "protein",
+      "fill": "#F0F3F5",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "ikkn",
+      "label": "IKKₙ",
+      "box": [
+        18,
+        37.3,
+        25,
+        11
+      ],
+      "kind": "protein",
+      "fill": "#FCE9D8",
+      "claims": [
+        "f1"
+      ],
+      "evidence": [
+        "e1",
+        "original"
+      ]
+    },
+    {
+      "id": "activate",
+      "label": "",
+      "box": [
+        59,
+        40.400000000000006,
+        4,
+        4
+      ],
+      "kind": "process",
+      "fill": "#FFFFFF",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "ikka",
+      "label": "IKKₐ",
+      "box": [
+        77,
+        37.3,
+        25,
+        11
+      ],
+      "kind": "protein",
+      "fill": "#FCE9D8",
+      "claims": [
+        "f1"
+      ],
+      "evidence": [
+        "e1",
+        "original"
+      ]
+    },
+    {
+      "id": "inactivate",
+      "label": "",
+      "box": [
+        124,
+        40.400000000000006,
+        4,
+        4
+      ],
+      "kind": "process",
+      "fill": "#FFFFFF",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "loss",
+      "label": "Inactivated /\nremoved",
+      "box": [
+        141,
+        36.3,
+        32,
+        13
+      ],
+      "kind": "process",
+      "fill": "#FFFFFF",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "ikb",
+      "label": "IκBα",
+      "box": [
+        18,
+        66.9,
+        25,
+        11
+      ],
+      "kind": "protein",
+      "fill": "#E6F2EF",
+      "claims": [
+        "f1",
+        "f4",
+        "f6",
+        "f8"
+      ],
+      "evidence": [
+        "e1",
+        "e4",
+        "e6",
+        "e8",
+        "original"
+      ]
+    },
+    {
+      "id": "bound",
+      "label": "NF-κB*",
+      "box": [
+        77,
+        66.9,
+        25,
+        11
+      ],
+      "kind": "complex",
+      "fill": "#F0F3F5",
+      "claims": [
+        "f2"
+      ],
+      "evidence": [
+        "e2",
+        "original"
+      ]
+    },
+    {
+      "id": "a20",
+      "label": "A20",
+      "box": [
+        144,
+        66.9,
+        25,
+        11
+      ],
+      "kind": "protein",
+      "fill": "#E6F2EF",
+      "claims": [
+        "f1",
+        "f7"
+      ],
+      "evidence": [
+        "e1",
+        "e7",
+        "original"
+      ]
+    },
+    {
+      "id": "release",
+      "label": "",
+      "box": [
+        86,
+        86.0,
+        4,
+        4
+      ],
+      "kind": "process",
+      "fill": "#FFFFFF",
+      "claims": [
+        "f4"
+      ],
+      "evidence": [
+        "e4",
+        "original"
+      ]
+    },
+    {
+      "id": "return",
+      "label": "",
+      "box": [
+        118,
+        101.80000000000001,
+        4,
+        4
+      ],
+      "kind": "process",
+      "fill": "#FFFFFF",
+      "claims": [
+        "f6"
+      ],
+      "evidence": [
+        "e6",
+        "original"
+      ]
+    },
+    {
+      "id": "nuclear",
+      "label": "NF-κBₙ",
+      "box": [
+        77,
+        100.5,
+        25,
+        11
+      ],
+      "kind": "protein",
+      "fill": "#DFECF8",
+      "claims": [
+        "f1",
+        "f2",
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "evidence": [
+        "e1",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "original"
+      ],
+      "compartment": "nucleus"
+    },
+    {
+      "id": "mrna",
+      "label": "IκBα mRNA",
+      "box": [
+        14,
+        100.5,
+        33,
+        11
+      ],
+      "kind": "rna",
+      "fill": "#EDE4F6",
+      "claims": [
+        "f1",
+        "f5"
+      ],
+      "evidence": [
+        "e1",
+        "e5",
+        "original"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "neutral-activation",
+      "source": "ikkn",
+      "target": "activate",
+      "kind": "conversion",
+      "source_port": "E",
+      "target_port": "W",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "activation-active",
+      "source": "activate",
+      "target": "ikka",
+      "kind": "conversion",
+      "source_port": "E",
+      "target_port": {
+        "side": "W",
+        "offset": 0.7
+      },
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "tnf-activates",
+      "source": "tnf",
+      "target": "activate",
+      "kind": "stimulation",
+      "source_port": "W",
+      "target_port": "N",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ],
+      "via": [
+        [
+          61,
+          26.0
+        ]
+      ],
+      "label": "activation",
+      "label_at": [
+        47,
+        23.2
+      ]
+    },
+    {
+      "id": "active-removal",
+      "source": "ikka",
+      "target": "inactivate",
+      "kind": "conversion",
+      "source_port": "E",
+      "target_port": "W",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "removal-loss",
+      "source": "inactivate",
+      "target": "loss",
+      "kind": "conversion",
+      "source_port": "E",
+      "target_port": "W",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ]
+    },
+    {
+      "id": "tnf-removal",
+      "source": "tnf",
+      "target": "inactivate",
+      "kind": "stimulation",
+      "source_port": "E",
+      "target_port": "N",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ],
+      "via": [
+        [
+          126,
+          26.0
+        ]
+      ],
+      "label": "TNF dependent",
+      "label_at": [
+        146,
+        23.2
+      ]
+    },
+    {
+      "id": "a20-removal",
+      "source": "a20",
+      "target": "inactivate",
+      "kind": "stimulation",
+      "source_port": "N",
+      "target_port": "S",
+      "claims": [
+        "f3"
+      ],
+      "evidence": [
+        "e3",
+        "original"
+      ],
+      "via": [
+        [
+          156.5,
+          56.800000000000004
+        ],
+        [
+          126,
+          56.800000000000004
+        ]
+      ]
+    },
+    {
+      "id": "bound-release",
+      "source": "bound",
+      "target": "release",
+      "kind": "conversion",
+      "source_port": "S",
+      "target_port": "N",
+      "claims": [
+        "f4"
+      ],
+      "evidence": [
+        "e4",
+        "original"
+      ]
+    },
+    {
+      "id": "release-nuclear",
+      "source": "release",
+      "target": "nuclear",
+      "kind": "transport",
+      "source_port": "S",
+      "target_port": "N",
+      "claims": [
+        "f4"
+      ],
+      "evidence": [
+        "e4",
+        "original"
+      ]
+    },
+    {
+      "id": "ikka-release",
+      "source": "ikka",
+      "target": "release",
+      "kind": "stimulation",
+      "source_port": {
+        "side": "S",
+        "offset": 0.7
+      },
+      "target_port": {
+        "side": "W",
+        "offset": 0.25
+      },
+      "claims": [
+        "f4"
+      ],
+      "evidence": [
+        "e4",
+        "original"
+      ],
+      "via": [
+        [
+          94.5,
+          58.400000000000006
+        ],
+        [
+          73,
+          58.400000000000006
+        ],
+        [
+          73,
+          84.0
+        ],
+        [
+          82,
+          84.0
+        ],
+        [
+          82,
+          87.2
+        ]
+      ],
+      "label": "IκBα loss",
+      "label_at": [
+        131,
+        86.4
+      ]
+    },
+    {
+      "id": "ikb-blocks-release",
+      "source": "ikb",
+      "target": "release",
+      "kind": "inhibition",
+      "source_port": "E",
+      "target_port": {
+        "side": "W",
+        "offset": 0.75
+      },
+      "claims": [
+        "f4"
+      ],
+      "evidence": [
+        "e4",
+        "original"
+      ],
+      "via": [
+        [
+          67,
+          72.4
+        ],
+        [
+          67,
+          88.8
+        ]
+      ]
+    },
+    {
+      "id": "nuclear-mrna",
+      "source": "nuclear",
+      "target": "mrna",
+      "kind": "stimulation",
+      "source_port": "S",
+      "target_port": "S",
+      "claims": [
+        "f5"
+      ],
+      "evidence": [
+        "e5",
+        "original"
+      ],
+      "via": [
+        [
+          89.5,
+          120.0
+        ],
+        [
+          30.5,
+          120.0
+        ]
+      ],
+      "label": "transcription",
+      "label_at": [
+        60,
+        118.4
+      ]
+    },
+    {
+      "id": "mrna-ikb",
+      "source": "mrna",
+      "target": "ikb",
+      "kind": "stimulation",
+      "source_port": "N",
+      "target_port": "S",
+      "claims": [
+        "f5"
+      ],
+      "evidence": [
+        "e5",
+        "original"
+      ],
+      "label": "translation",
+      "label_at": [
+        16,
+        92.0
+      ]
+    },
+    {
+      "id": "nuclear-return",
+      "source": "nuclear",
+      "target": "return",
+      "kind": "transport",
+      "source_port": {
+        "side": "E",
+        "offset": 0.25
+      },
+      "target_port": "W",
+      "claims": [
+        "f6"
+      ],
+      "evidence": [
+        "e6",
+        "original"
+      ]
+    },
+    {
+      "id": "return-bound",
+      "source": "return",
+      "target": "bound",
+      "kind": "conversion",
+      "source_port": "N",
+      "target_port": "E",
+      "claims": [
+        "f6"
+      ],
+      "evidence": [
+        "e6",
+        "original"
+      ],
+      "via": [
+        [
+          120,
+          72.4
+        ]
+      ]
+    },
+    {
+      "id": "ikb-binding",
+      "source": "ikb",
+      "target": "return",
+      "kind": "stimulation",
+      "source_port": "W",
+      "target_port": "S",
+      "claims": [
+        "f6"
+      ],
+      "evidence": [
+        "e6",
+        "original"
+      ],
+      "via": [
+        [
+          8,
+          72.4
+        ],
+        [
+          8,
+          124.0
+        ],
+        [
+          120,
+          124.0
+        ]
+      ],
+      "label": "IκBα binding / export",
+      "label_at": [
+        135,
+        118.4
+      ]
+    },
+    {
+      "id": "ikka-free-ikb-loss",
+      "source": "ikka",
+      "target": "ikb",
+      "kind": "inhibition",
+      "source_port": {
+        "side": "S",
+        "offset": 0.2
+      },
+      "target_port": "N",
+      "claims": [
+        "f8"
+      ],
+      "evidence": [
+        "e8",
+        "original"
+      ],
+      "via": [
+        [
+          82,
+          52.0
+        ],
+        [
+          30.5,
+          52.0
+        ]
+      ],
+      "label": "degradation",
+      "label_at": [
+        45,
+        54.4
+      ]
+    },
+    {
+      "id": "nuclear-a20",
+      "source": "nuclear",
+      "target": "a20",
+      "kind": "stimulation",
+      "source_port": {
+        "side": "E",
+        "offset": 0.75
+      },
+      "target_port": "S",
+      "claims": [
+        "f7"
+      ],
+      "evidence": [
+        "e7",
+        "original"
+      ],
+      "via": [
+        [
+          156.5,
+          108.2
+        ]
+      ],
+      "label": "lumped synthesis",
+      "label_at": [
+        139,
+        103.2
+      ],
+      "bridge_over": [
+        "ikb-binding"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "head",
+      "tag": "g",
+      "children": [
+        {
+          "id": "title",
+          "tag": "text",
+          "attrs": {
+            "x": 7,
+            "y": 8,
+            "fill": "#233340",
+            "text-anchor": "start",
+            "font-weight": "bold"
+          },
+          "text": "Two feedback loops in the reduced NF-κB model",
+          "font_pt": 10.5
+        },
+        {
+          "id": "subtitle",
+          "tag": "text",
+          "attrs": {
+            "x": 7,
+            "y": 15,
+            "fill": "#233340",
+            "text-anchor": "start",
+            "font-weight": "normal"
+          },
+          "text": "Mechanism overview · six dynamical variables plus the conserved bound pool",
+          "font_pt": 7.5
+        }
+      ],
+      "label": "head",
+      "presentation_only": true
+    },
+    {
+      "id": "scope",
+      "tag": "g",
+      "children": [
+        {
+          "id": "scope1",
+          "tag": "text",
+          "attrs": {
+            "x": 7,
+            "y": 139.2,
+            "fill": "#233340",
+            "text-anchor": "start",
+            "font-weight": "normal"
+          },
+          "text": "NF-κB* + NF-κBₙ = 1. Basal synthesis/loss and rate constants omitted.",
+          "font_pt": 7
+        },
+        {
+          "id": "scope2",
+          "tag": "text",
+          "attrs": {
+            "x": 7,
+            "y": 143.2,
+            "fill": "#233340",
+            "text-anchor": "start",
+            "font-weight": "normal"
+          },
+          "text": "Based on Jaruszewicz-Błońska et al., PLOS ONE (2023), Fig. 1B and Eqs. 1–6.",
+          "font_pt": 7
+        }
+      ],
+      "label": "scope",
+      "claims": [
+        "f2",
+        "f8"
+      ],
+      "evidence": [
+        "e2",
+        "e8",
+        "original"
+      ]
+    },
+    {
+      "id": "crossing-note",
+      "tag": "g",
+      "children": [
+        {
+          "id": "crossing-note-label",
+          "tag": "text",
+          "attrs": {
+            "x": 7,
+            "y": 133.60000000000002,
+            "fill": "#233340",
+            "text-anchor": "start",
+            "font-weight": "normal"
+          },
+          "text": "Separated crossing = no junction. Small squares denote processes.",
+          "font_pt": 7
+        }
+      ],
+      "label": "crossing-note",
+      "presentation_only": true
+    }
+  ],
+  "compartments": [
+    {
+      "id": "nucleus",
+      "label": "Nucleus",
+      "box": [
+        71,
+        94.4,
+        37,
+        19.200000000000003
+      ],
+      "fill": "#F1F6FC",
+      "claims": [
+        "f1",
+        "f2"
+      ],
+      "evidence": [
+        "e1",
+        "e2",
+        "original"
+      ],
+      "label_at": [
+        72,
+        92.8
+      ]
+    }
+  ],
+  "legend": {
+    "x": 8,
+    "y": 155,
+    "items": [
+      {
+        "kind": "conversion",
+        "label": "Conversion / loss",
+        "at": [
+          8,
+          128.0
+        ]
+      },
+      {
+        "kind": "transport",
+        "label": "Transport",
+        "at": [
+          64,
+          128.0
+        ]
+      },
+      {
+        "kind": "stimulation",
+        "label": "Promotes",
+        "at": [
+          108,
+          128.0
+        ]
+      },
+      {
+        "kind": "inhibition",
+        "label": "Inhibits",
+        "at": [
+          146,
+          128.0
+        ]
+      }
+    ]
+  }
+}

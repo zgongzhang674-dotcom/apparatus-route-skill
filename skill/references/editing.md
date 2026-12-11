@@ -27,6 +27,13 @@ target 与 selector 二选一，selector 用 Python ElementTree 的有限 XPath�
 `changes.json` 检查原件逐字节保存、所有原始子树（包括无 ID、注释、PI）是否变化，
 但祖先变换或 CSS 可能影响子对象外观。必须同时查看 original.png 与 figure.png。
 
+对明确必须不变的区域，在补丁中增加
+`"protected_regions":[{"id":"retained-panel","normalized_box":[0.0,0.3,1.0,0.7]}]`。
+box 是原始渲染相对画布的 `[x,y,w,h]`，不是 SVG 用户单位；先查看原图再选择保护范围。
+画布尺寸改变会拒绝比较。`preservation-preview-checks.json` 保存每区实际像素差；非零则
+本次编辑状态 failed。该检查能捕获祖先变换/CSS 导致的区域变化，但不能证明未保护区正确。
+不要为了通过检查缩小用户要求保留的范围。重排任务确需改变区域时按任务另设保护边界并说明。
+
 若原图含相对/远程资源，先找实际可用资源并保留副本；脚本不会自动抓取外部内容。
 确需本地化引用时记录变更，不能用一个未知占位符换掉原资源后声称保真。
 只有 PDF 时可借助实际矢量工具转换并检查字体、剪切与分组；报告转换差异。

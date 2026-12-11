@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "sources/kamat-fig8-data.xlsx",
+    "sha256": "b0b72fa32e5428918f043a9cb3a700dd3aec2535bc40be1b6064541346691ea3",
+    "version": "published Figure 8 source data v3"
+  },
+  "sheet": "Fig. 8B",
+  "first_row": 7,
+  "last_row": 13,
+  "selection_reason": "Actual source values for Kamat et al. 2021 Figure 8B; all provided data rows in the selected columns.",
+  "columns": [
+    {
+      "column": "C",
+      "name": "x",
+      "type": "number",
+      "header_cell": "C6",
+      "expected_header": "O2, mm Hg",
+      "unit": "mmHg",
+      "meaning_source": "Fig. 8B C6; Fig.8B axis and caption"
+    },
+    {
+      "column": "E",
+      "name": "y",
+      "type": "number",
+      "header_cell": "E6",
+      "expected_header": "lifetime, us",
+      "unit": "μs",
+      "meaning_source": "Fig. 8B E6; Fig.8B axis and caption"
+    }
+  ]
+}

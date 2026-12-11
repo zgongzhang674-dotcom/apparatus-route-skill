@@ -201,7 +201,24 @@ def apply_patch(source, patch, patch_base, out, dpi=300):
     # A real before preview helps spot unintended visual changes.
     before_exports = export_svg(original, out, dpi, ("png",))
     save_json(out / "original-preview-checks.json", before_exports)
-    return {"status": exports["status"], "unchanged_elements": len(unchanged),
+    visual_guard = {"status":"not_requested","regions":[],"scope":"Protected regions in actual original/edited PNGs, independent of subtree hashes."}
+    if patch.get('protected_regions'):
+        from PIL import Image, ImageChops
+        old,new=Image.open(out/'original.png').convert('RGBA'),Image.open(out/'figure.png').convert('RGBA')
+        if old.size!=new.size:raise ValueError('Protected-region comparison requires unchanged canvas dimensions')
+        for region in patch['protected_regions']:
+            box=region['normalized_box']
+            if len(box)!=4 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in box):raise ValueError('Invalid protected region')
+            x,y,w,h=box
+            if min(x,y)<0 or min(w,h)<=0 or x+w>1 or y+h>1:raise ValueError('Protected region outside image')
+            bounds=(round(x*old.width),round(y*old.height),round((x+w)*old.width),round((y+h)*old.height))
+            diff=ImageChops.difference(old.crop(bounds),new.crop(bounds))
+            changed_pixels=sum(any(pixel) for pixel in diff.getdata())
+            visual_guard['regions'].append({'id':region['id'],'normalized_box':box,'pixel_box':bounds,'changed_pixels':changed_pixels,'passed':changed_pixels==0})
+        visual_guard['status']='passed' if all(r['passed'] for r in visual_guard['regions']) else 'failed'
+    save_json(out/'preservation-preview-checks.json',visual_guard)
+    status=exports['status'] if visual_guard['status']!='failed' else 'failed'
+    return {"status": status, "unchanged_elements": len(unchanged),
             "changed_elements": changed, "scientific_review": "pending", "visual_review": "pending"}
 
 

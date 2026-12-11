@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "sources/kamat-fig8-data.xlsx",
+    "sha256": "b0b72fa32e5428918f043a9cb3a700dd3aec2535bc40be1b6064541346691ea3",
+    "version": "published Figure 8 source data v3"
+  },
+  "sheet": "Fig. 8A",
+  "first_row": 3,
+  "last_row": 423,
+  "selection_reason": "Actual source values for Kamat et al. 2021 Figure 8A; all provided data rows in the selected columns.",
+  "columns": [
+    {
+      "column": "C",
+      "name": "x",
+      "type": "number",
+      "header_cell": "C2",
+      "expected_header": "Time, min",
+      "unit": "min",
+      "meaning_source": "Fig. 8A C2; Fig.8A axis and caption"
+    },
+    {
+      "column": "D",
+      "name": "y",
+      "type": "number",
+      "header_cell": "D2",
+      "expected_header": "Lifetime, usec",
+      "unit": "μs",
+      "meaning_source": "Fig. 8A D2; Fig.8A axis and caption"
+    }
+  ]
+}

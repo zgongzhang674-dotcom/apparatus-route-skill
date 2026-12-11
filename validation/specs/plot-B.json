@@ -1,0 +1,48 @@
+{
+  "case_id": "local-kamat-Fig8B",
+  "kind": "scatter",
+  "source": {
+    "path": "data/B/data.csv",
+    "sha256": "d1c242c56a6047de24526ade7f4365059e13b89cb9f6a49d2beb56eb581c7167",
+    "version": "exact selected workbook cells",
+    "upstream_mapping": "data/B/cell-mapping.json",
+    "upstream_source": "sources/kamat-fig8-data.xlsx"
+  },
+  "x_column": "x",
+  "series": [
+    {
+      "column": "y",
+      "label": "Observed data",
+      "unit": "μs",
+      "color": "#233340",
+      "marker": "circle",
+      "marker_radius_mm": 0.75
+    }
+  ],
+  "title": "B  Observed calibration",
+  "x_label": "Oxygen tension (mmHg)",
+  "y_label": "Lifetime (μs)",
+  "width_mm": 90,
+  "height_mm": 77,
+  "dpi": 300,
+  "legend": false,
+  "y_limits": [
+    25,
+    70
+  ],
+  "axis_range_reason": "Preserve the scientific variation visible in the source; all supplied points are retained. Scatter panel contains measured points only, without re-fitting the published curve.",
+  "condition_notes": [
+    "Seven supplied calibration measurements.",
+    "Published fitted curve is not reproduced."
+  ],
+  "x_limits": [
+    -5,
+    150
+  ],
+  "x_ticks": [
+    0,
+    50,
+    100,
+    150
+  ]
+}

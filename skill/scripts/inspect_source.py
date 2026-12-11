@@ -74,6 +74,16 @@ def main():
             columns, rows = read_table(source)
             record.update(columns=columns, data_rows=len(rows))
             save_json(out / "table-rows.json", [{"data_row": i + 1, "cells": row} for i, row in enumerate(rows)])
+        elif suffix in ('.xlsx','.xlsm'):
+            import openpyxl
+            book=openpyxl.load_workbook(source,read_only=True,data_only=False)
+            record['worksheets']=[]
+            for sheet in book:
+                record['worksheets'].append({'name':sheet.title,'rows':sheet.max_row,'columns':sheet.max_column,
+                    'first_nonempty_cells':[{'cell':c.coordinate,'type':c.data_type,'value':str(c.value)}
+                        for row in sheet.iter_rows(min_row=1,max_row=min(12,sheet.max_row),max_col=min(16,sheet.max_column)) for c in row if c.value is not None]})
+            book.close()
+            record['limitations'].append('Read-only inventory; select actual rows/columns with extract_table.py. Formula cache freshness is not established by reading.')
         elif suffix in (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"):
             from PIL import Image
             with Image.open(source) as image:

@@ -35,3 +35,9 @@ Heater H --energy-------> Reactor R
 
 这只是初次保存结构的示意，不能照抄 pending 状态或 artifacts 路径冒充完成。
 审阅后填写真实 findings 和状态，再运行 audit.py。
+# Native vector illustration demo
+
+`python -B examples/scene_demo.py --out /app/work/scene-demo` uses short primitive
+calls and source-linked groups. It is a synthetic authoring example, not a paper
+quality reference. Open the rendered PNG/PDF and complete the quality review.
+

@@ -1,2 +1,2 @@
-https://github.com/zgongzhang674-dotcom/apparatus-route-skill/tree/main/skill
+https://github.com/zgongzhang674-dotcom/apparatus-route-skill/tree/v1.1-quality/skill
 SKILL.md

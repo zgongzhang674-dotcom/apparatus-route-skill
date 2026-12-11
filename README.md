@@ -1,31 +1,44 @@
-# Apparatus Route
+# Apparatus Route 1.1.0
 
-Source-grounded experimental apparatus and research workflow diagrams.
-An Agent Skill for Playground challenge `challenge-9034312d` (version 1.0.0).
+[Agent Skill](skill/SKILL.md) · [Illustration API](skill/references/illustration.md) · [Quality protocol](skill/references/quality.md)
 
-The exact submission lives in **[skill/](skill/)**; start with [SKILL.md](skill/SKILL.md).
-It preserves source claims, named interfaces, flow directions, step dependencies,
-editable vectors, original-source edits and real PDF/PNG previews.
+This branch preserves the quality revision separately from the submitted v1.0.0
+on `main`. No competition submission is created by publishing this branch.
 
-![Synthetic demonstration, not an official case](preview/synthetic-apparatus.png)
+The skill builds or revises source-grounded, editable scientific apparatus and
+workflow diagrams. Version 1.1 adds physical vector composition, identity tracking
+across workflow stages, word-aware label wrapping, and separate communication-quality
+review. Renderers require no model API or GPU.
 
-This illustration is a synthetic interface demonstration, not a physical design
-or official benchmark answer. The actual SVG is [editable](preview/synthetic-apparatus.svg).
+## Actual graphic comparisons
 
-## Run
+The comparisons show a published paper figure, a v1 module rendering and a new
+vector rendering of selected high-level facts. They are qualitative, locally authored
+examples, not independent Agent trials or official challenge results. Original papers
+retain more experimental detail. Cleaner graphics alone do not prove superiority.
 
-Use Python 3.10+ and the optional dependencies in [skill/requirements.txt](skill/requirements.txt).
-See [runtime requirements](skill/references/runtime.md) for Cairo, Poppler and fonts.
+![Apparatus comparison](review/bell-comparison.png)
 
-```bash
-python -B skill/scripts/figure.py build --spec skill/examples/apparatus.json --out demo --formats pdf,png
-python -B validation/evaluate.py
-```
+![Workflow comparison](review/povlsen-comparison.png)
 
-Local validation: 34/34 mechanical and reproducibility checks passed, followed
-by actual rendered review. [Scope and findings](validation/SUMMARY.md).
-These results are not official scores, hidden-case answers or a baseline-Agent comparison.
-The platform independently runs its fixed original cases.
+[Detailed review](review/QUALITY_REVIEW.md) · [Comparison PDF](review/paper-comparisons.pdf)
 
-Research, limitations, attribution and licenses are in [the Skill](skill/README.md).
-No official inputs, personal credentials or agent conversation traces are published here.
+References: Bell & Molloy (2020), PLOS ONE, Fig.1J–K,
+[doi:10.1371/journal.pone.0244103](https://doi.org/10.1371/journal.pone.0244103);
+Povlsen, Bentzen et al. (2023), eLife 12:e81810, Fig.1A,
+[doi:10.7554/eLife.81810](https://doi.org/10.7554/eLife.81810).
+The original reference crops are CC BY and credited on the comparison sheets.
+New drawings are simplified original vectors, not complete reproductions or real measurements.
+
+## Local evidence and limits
+
+The existing 34 mechanical/regression checks pass, and 14 new checks cover scene
+exports, source/claim errors, physical text sizes, portability, the runnable example
+and the quality-review record. These counts are not visual-quality scores.
+Actual colored and grayscale 180 mm renders were inspected. A 90 mm single-column
+version requires relayout. No independent reader study or official-case gain is claimed.
+
+Run `python -B skill/examples/scene_demo.py --out /tmp/scene-demo` for the minimal
+synthetic illustration example, or follow the module example in skill/README.md.
+The skill directory contains only the runtime text resources, with no paper figures,
+prepared official answers, private sources, conversation traces or credentials.

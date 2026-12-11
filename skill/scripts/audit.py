@@ -92,9 +92,31 @@ def check_result(case, result, root, require_review=True):
                     errors.append("Reviewed preview is missing: " + preview)
             if review.get("rendered_preview_review") == "passed" and not review.get("preview_files"):
                 errors.append("A passed visual review must identify actual preview files")
+            quality = review.get("quality_review", {})
+            if quality.get("status") not in {"passed", "partial", "failed", "unavailable"}:
+                errors.append("Quality review needs its own concrete status; export success is not visual quality")
+            if quality.get("status") == "passed":
+                if not isinstance(quality.get("target_width_mm"), (int, float)) or quality["target_width_mm"] <= 0:
+                    errors.append("Quality review must name the target physical width")
+                refs = quality.get("references", [])
+                if not refs or any(not all(r.get(k) for k in ("source", "locator", "observed_quality")) for r in refs):
+                    errors.append("Quality review requires actual reference graphics and concrete observations")
+                if not quality.get("comparison_scope"):
+                    errors.append("State the scope and limits of the reference comparison")
+                for key in ("scientific_objects", "narrative", "layout", "typography", "color", "legend", "readability"):
+                    d = quality.get("dimensions", {}).get(key, {})
+                    if d.get("status") not in {"passed", "not_applicable"} or not d.get("finding"):
+                        errors.append("Quality dimension lacks a completed observation: " + key)
+                questions = quality.get("reader_questions", [])
+                if not questions or any(q.get("status") != "passed" or not q.get("question") or not q.get("visual_evidence") for q in questions):
+                    errors.append("Quality review must tie reader questions to visible evidence; not a user study")
+                if not isinstance(quality.get("remaining_gaps"), list):
+                    errors.append("Quality review must explicitly record remaining gaps")
             if str(result.get("status", "")).lower() in {"complete", "completed", "success", "ok"}:
                 if review.get("source_relationship_review") != "passed" or review.get("rendered_preview_review") != "passed":
                     errors.append("Completion claimed while source or visual review is incomplete")
+                if quality.get("status") != "passed":
+                    errors.append("Completion claimed without a passed communication-quality review")
     return {"status": "passed" if not errors else "failed", "errors": errors, "warnings": warnings,
             "output_contract_check": contract_check, "artifacts": artifacts,
             "scope": "Mechanical delivery checks; recorded agent/human review is not independent benchmark evidence"}

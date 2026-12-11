@@ -1,11 +1,13 @@
 # Attribution
 
-Apparatus Route 1.0.0 is an independently authored integration for challenge-9034312d.
+Apparatus Route 1.1.0 is an independently authored integration for challenge-9034312d.
 Core source evidence, SVG edit/export and geometry adapters were adapted from the
 local Source Diagram project (MIT, copyright 2026 Source Diagram contributors).
 The snapshot hashes are retained in the project work records. This package adds
 named apparatus ports, interface/medium checking, typed streams, explicit recycle
 conditions, step/dependency validation, full claim coverage and portable rebuilds.
+Version 1.1 adds newly authored scene.py / scene_api.py and rendered-graphic quality
+review. No geometry was copied from the public papers used as visual references.
 
 `scripts/vendor/panel_geometry.py` is unchanged code from
 [SakanaAI/AutoIllustrate](https://github.com/SakanaAI/AutoIllustrate), commit

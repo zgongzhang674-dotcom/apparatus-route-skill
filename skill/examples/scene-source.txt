@@ -1,0 +1,3 @@
+Synthetic authoring demonstration, not a real experiment or challenge case.
+Liquid is manually transferred from a source vessel into a collection vessel.
+The two vessels show states in a process diagram; the connecting arrow is an action, not a physical pipe.

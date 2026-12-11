@@ -41,12 +41,24 @@ def wrap_text(text, width, pt):
     lines = []
     for paragraph in str(text).split("\n"):
         line = ""
-        for char in paragraph:
-            if line and text_width(line + char, pt) > width:
-                lines.append(line.rstrip())
-                line = char.lstrip()
-            else:
-                line += char
+        # Preserve ordinary word boundaries. The former character-only wrapper
+        # could leave the final 's' of 'cells' on its own line in a paper figure.
+        # Long unspaced CJK / identifiers still wrap by glyph; explicit newlines
+        # remain useful for scientific labels and units that must stay together.
+        for word in paragraph.split():
+            candidate = (line + " " + word) if line else word
+            if text_width(candidate, pt) <= width:
+                line = candidate
+                continue
+            if line:
+                lines.append(line)
+                line = ""
+            for char in word:
+                if line and text_width(line + char, pt) > width:
+                    lines.append(line)
+                    line = char
+                else:
+                    line += char
         lines.append(line)
     return lines or [""]
 

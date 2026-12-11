@@ -1,8 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-demo/
-validation/*
-!validation/evaluate.py
-!validation/SUMMARY.md
-trace*.jsonl

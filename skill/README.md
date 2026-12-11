@@ -1,11 +1,17 @@
 # Apparatus Route
 
 Agent Skill for source-grounded experimental apparatus and research workflows.
-Version 1.0.0 · Challenge `challenge-9034312d` · Python 3.10+.
+Version 1.1.0 · Challenge `challenge-9034312d` · Python 3.10+.
 
 Start with [SKILL.md](SKILL.md). It guides the Agent to read actual materials,
 check source facts, build/edit real vectors and inspect rendered outputs.
 No external model API or GPU is required by the helper scripts.
+
+Version 1.1 adds source-linked native vector composition for physical sections,
+curved tubing and object identities across workflow stages. It requires comparison
+with actual scientific graphics across seven communication-quality dimensions;
+mechanical checks alone do not establish visual quality. See
+[illustration](references/illustration.md) and [quality review](references/quality.md).
 
 The distinctive contract keeps source claims, named ports, typed streams,
 step dependencies, geometry and actual exports separately checkable.

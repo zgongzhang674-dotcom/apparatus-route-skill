@@ -1,0 +1,7 @@
+SYNTHETIC INTERFACE DEMONSTRATION ONLY. Not an official case, experiment, or recommended setup.
+Feed F supplies water from its outlet to Pump P inlet. Pump P sends water from its outlet to Reactor R inlet.
+Reactor R has separate product, waste and recycle outlets. Product water goes to Collector C inlet; waste water goes to Waste W inlet.
+The recycle outlet continuously returns water to Pump P return inlet. This return is continuous in the demonstration.
+Heater H transfers energy from its heat outlet to Reactor R heat inlet. The diagram does not model real heat transfer.
+The named apparatus units are Feed F, Pump P, Reactor R, Collector C, Waste W and Heater H. One of each is represented.
+All interfaces are schematic; no actual position, length, flow rate, pressure or temperature is specified. The drawing is not to scale.

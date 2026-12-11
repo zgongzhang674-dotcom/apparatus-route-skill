@@ -1,0 +1,41 @@
+{
+  "schema_version":"apparatus-route/1",
+  "case_id":"synthetic-apparatus-demo",
+  "title":"示例装置：分流与连续回流",
+  "canvas":{"width_mm":180,"height_mm":125,"font_pt":9,"font_family":"Noto Sans CJK SC","dpi":300},
+  "require_ports":true,
+  "sources":[{"id":"s","path":"source.txt","version":"synthetic v1"}],
+  "evidence":[
+    {"id":"feed","source":"s","locator":{"kind":"lines","start":2},"excerpt":"Feed F supplies water from its outlet to Pump P inlet. Pump P sends water from its outlet to Reactor R inlet."},
+    {"id":"split","source":"s","locator":{"kind":"lines","start":3},"excerpt":"Product water goes to Collector C inlet; waste water goes to Waste W inlet."},
+    {"id":"return","source":"s","locator":{"kind":"lines","start":4},"excerpt":"The recycle outlet continuously returns water to Pump P return inlet."},
+    {"id":"heat","source":"s","locator":{"kind":"lines","start":5},"excerpt":"Heater H transfers energy from its heat outlet to Reactor R heat inlet."},
+    {"id":"units","source":"s","locator":{"kind":"lines","start":6},"excerpt":"One of each is represented."}
+  ],
+  "claims":[
+    {"id":"c1","subject":"feed","predicate":"material","object":"pump","source_port":"out","target_port":"in","medium":"water","evidence":["feed"]},
+    {"id":"c2","subject":"pump","predicate":"material","object":"reactor","source_port":"out","target_port":"in","medium":"water","evidence":["feed"]},
+    {"id":"c3","subject":"reactor","predicate":"material","object":"collector","source_port":"product","target_port":"in","medium":"water","evidence":["split"]},
+    {"id":"c4","subject":"reactor","predicate":"waste","object":"waste","source_port":"waste","target_port":"in","medium":"water","evidence":["split"]},
+    {"id":"c5","subject":"reactor","predicate":"recycle","object":"pump","source_port":"return","target_port":"return","medium":"water","condition":"continuous","evidence":["return"]},
+    {"id":"c6","subject":"heater","predicate":"energy","object":"reactor","source_port":"out","target_port":"heat","medium":"heat","evidence":["heat"]}
+  ],
+  "nodes":[
+    {"id":"feed","label":"进料 F","x":12,"y":28,"w":30,"h":16,"evidence":["feed","units"],"ports":{"out":{"side":"E","direction":"out","medium":"water","evidence":["feed"]}}},
+    {"id":"pump","label":"泵 P","x":65,"y":28,"w":30,"h":16,"evidence":["feed","units"],"ports":{"in":{"side":"W","direction":"in","medium":"water","evidence":["feed"]},"out":{"side":"E","direction":"out","medium":"water","evidence":["feed"]},"return":{"side":"N","direction":"in","medium":"water","evidence":["return"]}}},
+    {"id":"reactor","label":"反应器 R","x":120,"y":28,"w":42,"h":16,"evidence":["feed","split","return","heat","units"],"ports":{"in":{"side":"W","direction":"in","medium":"water","evidence":["feed"]},"product":{"side":"S","offset":0.8,"direction":"out","medium":"water","evidence":["split"]},"waste":{"side":"S","offset":0.2,"direction":"out","medium":"water","evidence":["split"]},"return":{"side":"N","direction":"out","medium":"water","evidence":["return"]},"heat":{"side":"W","offset":0.8,"direction":"in","medium":"heat","evidence":["heat"]}}},
+    {"id":"collector","label":"收集器 C","x":120,"y":78,"w":42,"h":16,"evidence":["split","units"],"ports":{"in":{"side":"N","offset":0.8,"direction":"in","medium":"water","evidence":["split"]}}},
+    {"id":"waste","label":"废液 W","x":65,"y":78,"w":30,"h":16,"evidence":["split","units"],"ports":{"in":{"side":"N","direction":"in","medium":"water","evidence":["split"]}}},
+    {"id":"heater","label":"加热单元 H","x":12,"y":78,"w":30,"h":16,"evidence":["heat","units"],"ports":{"out":{"side":"E","direction":"out","medium":"heat","evidence":["heat"]}}}
+  ],
+  "edges":[
+    {"id":"pipe-1","claim":"c1"},
+    {"id":"pipe-2","claim":"c2"},
+    {"id":"pipe-3","claim":"c3","label":"product","label_x":166,"label_y":64},
+    {"id":"pipe-4","claim":"c4","via":[[128.4,62],[80,62]],"label":"waste","label_x":105,"label_y":59},
+    {"id":"pipe-5","claim":"c5","via":[[141,17],[80,17]],"label_x":111,"label_y":14},
+    {"id":"pipe-6","claim":"c6","via":[[50,86],[50,53],[113,53],[113,40.8]],"label":"heat","label_x":78,"label_y":50}
+  ],
+  "legend":{"x":12,"y":107},
+  "notes":[{"x":12,"y":119,"text":"仅为合成接口示例；不按比例；不代表真实实验或正式案例。","font_pt":7,"presentation_only":true}]
+}

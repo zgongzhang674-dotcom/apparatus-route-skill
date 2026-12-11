@@ -1,0 +1,6 @@
+# Optional render/inspection dependencies; core SVG generation uses Python 3.10+ stdlib.
+CairoSVG>=2.7,<3
+Pillow>=10
+PyMuPDF>=1.24
+jsonschema>=4
+PyYAML>=6
